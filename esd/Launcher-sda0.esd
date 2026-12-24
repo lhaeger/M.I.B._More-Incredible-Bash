@@ -4154,3 +4154,36 @@ keyValue
     value   String sys 0x00000000 0
 	label	"___________________________________________________________________________"
 	poll    0
+
+###########################################################################################
+#
+# Main -> M.I.B. -> MIB_patches (Superb HMI patches, added by prepare_sd.sh)
+#
+###########################################################################################
+screen MIB_patches =>M.I.B.<=
+
+keyValue
+    value   String sys 0x00000000 0
+	label	"Superb HMI patches for MU 1440: PinchFollow, ReselectDriveMode"
+	poll    0
+
+keyValue
+    value   String sys 0x00000000 0
+	label	"A patch runs only while this card holds mibpatch/NAME.on"
+	poll    0
+
+script
+	value   sys 1 0x0100 "/net/mmx/fs/sda0/mibpatch/install.sh"
+	label   "Install or update patches, then restart the unit"
+
+script
+	value   sys 1 0x0100 "/net/mmx/fs/sda0/mibpatch/status.sh"
+	label   "Show status"
+
+script
+	value   sys 1 0x0100 "/net/mmx/fs/sda0/mibpatch/dab.sh"
+	label   "Show DAB storage (read-only, adds a line to mibpatch/dab-storage.log)"
+
+script
+	value   sys 1 0x0100 "/net/mmx/fs/sda0/mibpatch/remove.sh"
+	label   "Remove patches, then restart the unit"

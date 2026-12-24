@@ -10,3 +10,10 @@ backup/MU*
 *.ifs
 .DS_Store
 
+
+# mibpatch: built JARs are not published, card state stays local
+mibpatch/*.jar
+mibpatch/*.on
+mibpatch/*.log
+mibpatch-src/*.jar
+esd/*.mibpatch-orig
