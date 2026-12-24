@@ -1,0 +1,2 @@
+package de.vw.mib.asl.internal.navigation.map;
+public class MapViewerUtils { public static float checkZoomLevelIsInRange(float f){return f;} public static int calculateZoomIndexByZoomLevel(float f){return (int)f;} public static float calculateZoomLevelByZoomIndex(int n){return n;} public static void updateMainMapPersistedZoomLevel(float f){} public static boolean isMapModeDraggable(int n){return n==2||n==3;} }

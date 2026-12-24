@@ -1,0 +1,2 @@
+package de.vw.mib.asl.framework.internal.framework;
+public abstract class AbstractASLHsmTarget { public static void writeBooleanToDatapool(int id,boolean b){ try{ java.lang.reflect.Field f=Class.forName("de.vw.mib.asl.internal.navigation.map.mainmap.touchgestures.MapTest").getDeclaredField("followButton"); f.setAccessible(true); if(id==875) f.setBoolean(null,b);}catch(Exception e){throw new RuntimeException(e);} } }
