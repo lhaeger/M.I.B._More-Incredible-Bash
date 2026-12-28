@@ -16,14 +16,14 @@ esd="$card/esd/Launcher-sda0.esd"
 [ -f "$esd" ] && [ -f "$card/VERSION" ] || { echo "$card does not look like an M.I.B. card (esd/Launcher-sda0.esd, VERSION)."; exit 1; }
 for name in $names; do
     case $name in
-        PinchFollow|ReselectDriveMode) ;;
+        PinchFollow|ReselectDriveMode|LongStandby) ;;
         *) echo "Unknown patch: $name"; exit 1 ;;
     esac
 done
 (cd "$patches" && shasum -a 256 -c SHA256SUMS)
 
 mkdir -p "$card/mibpatch"
-for f in "$here"/mibpatch/*.sh "$patches/lsd-mibpatch.sh" "$patches/PinchFollow.jar" "$patches/ReselectDriveMode.jar"; do
+for f in "$here"/mibpatch/*.sh "$patches/lsd-mibpatch.sh" "$patches/PinchFollow.jar" "$patches/ReselectDriveMode.jar" "$patches/LongStandby.jar"; do
     COPYFILE_DISABLE=1 command cp -f -X "$f" "$card/mibpatch/"
 done
 

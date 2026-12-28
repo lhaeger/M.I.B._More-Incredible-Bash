@@ -12,7 +12,7 @@ for MIBPATCH_SD in sda0 sdb0; do
         done
     fi
 done
-for MIBPATCH_NAME in PinchFollow ReselectDriveMode; do
+for MIBPATCH_NAME in PinchFollow ReselectDriveMode LongStandby; do
     MIBPATCH_JAR=$BASE_DIR/lsd/jars/$MIBPATCH_NAME.jar
     if [ -e /fs/sda0/mibpatch/$MIBPATCH_NAME.on ] || [ -e /fs/sdb0/mibpatch/$MIBPATCH_NAME.on ]; then
         if [ -e $MIBPATCH_JAR ]; then

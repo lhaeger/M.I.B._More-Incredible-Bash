@@ -1,8 +1,8 @@
 import java.io.*; import java.nio.file.*; import java.util.*;
 import org.objectweb.asm.*; import org.objectweb.asm.tree.*;
-/** Patch <notifier|map|drive> <in classes dir> <out dir> : edits original bytecode; fails if a site is missing. */
+/** Patch <notifier|map|drive|standby> <in classes dir> <out dir> : edits original bytecode; fails if a site is missing. */
 public class Patch implements Opcodes {
-    static final String T="de/vw/mib/asl/internal/navigation/map/mainmap/touchgestures/", F="de/vw/mib/asl/internal/car/fpa/";
+    static final String T="de/vw/mib/asl/internal/navigation/map/mainmap/touchgestures/", F="de/vw/mib/asl/internal/car/fpa/", S="de/vw/mib/asl/internal/system/";
     static final String HSM="L"+T+"MapViewerTouchgesturesTargetHSM;", FT="L"+F+"HsmTargetFPA;";
     static File in,out;
     static ClassNode read(String n) throws Exception { ClassNode c=new ClassNode(); new ClassReader(Files.readAllBytes(new File(in,n+".class").toPath())).accept(c,0); return c; }
@@ -22,8 +22,12 @@ public class Patch implements Opcodes {
             swap(s,NM,"notifyMapMovedTrue",H,"mapMoved","(L"+NM+";)V",1); swap(e,NM,"notifyMapMovedTrue",H,"mapMoved","(L"+NM+";)V",1);
             InsnList l=field(z.name,"target",HSM); l.add(new MethodInsnNode(INVOKESTATIC,H,"begin","("+HSM+")V",false)); s.instructions.insert(l); write(z);
             ClassNode d=read(T+"MapViewerTouchgesturesStateOneFingerDrag"); l=field(d.name,"target",HSM); l.add(new MethodInsnNode(INVOKESTATIC,H,"dragStarted","("+HSM+")V",false)); m(d,"handleStart").instructions.insert(l); write(d); }
-        else { String H=F+"ReselectDriveMode"; ClassNode c=read(F+"StateWork"); String EV="Lde/vw/mib/genericevents/EventGeneric;";
+        else if(a[0].equals("standby")){ String LOG="L"+S+"util/SystemLogger;"; ClassNode c=read(S+"AslTargetSystemPowerManagementHandling");
+            InsnList l=new InsnList(); l.add(new VarInsnNode(ALOAD,1)); l.add(new VarInsnNode(ILOAD,2)); l.add(field(c.name,"systemLogger",LOG));
+            l.add(new MethodInsnNode(INVOKESTATIC,S+"LongStandby","clampSignal","(Lorg/dsi/ifc/powermanagement/ClampSignal;I"+LOG+")V",false)); m(c,"dsiPowerManagementUpdateClampSignal").instructions.insert(l); write(c); }
+        else if(a[0].equals("drive")){ String H=F+"ReselectDriveMode"; ClassNode c=read(F+"StateWork"); String EV="Lde/vw/mib/genericevents/EventGeneric;";
             InsnList l=field(c.name,"myTarget",FT); l.add(new VarInsnNode(ALOAD,1)); l.add(new MethodInsnNode(INVOKESTATIC,H,"event","("+FT+EV+")Z",false)); LabelNode go=new LabelNode(); l.add(new JumpInsnNode(IFEQ,go)); l.add(new InsnNode(ACONST_NULL)); l.add(new InsnNode(ARETURN)); l.add(go); m(c,"handle").instructions.insert(l);
             l=field(c.name,"myTarget",FT); l.add(new VarInsnNode(ALOAD,1)); l.add(new MethodInsnNode(INVOKESTATIC,H,"clamp","("+FT+"Lorg/dsi/ifc/powermanagement/ClampSignal;)V",false)); m(c,"dsiPowerManagementUpdateClampSignal").instructions.insert(l);
             l=field(c.name,"myTarget",FT); l.add(new VarInsnNode(ILOAD,1)); l.add(new MethodInsnNode(INVOKESTATIC,H,"profile","("+FT+"I)V",false)); m(c,"dsiCarDrivingCharacteristicsUpdateCharismaActiveProfile").instructions.insert(l); write(c); }
+        else throw new IllegalArgumentException("unknown patch "+a[0]);
     } }

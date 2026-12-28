@@ -1,11 +1,11 @@
 #!/bin/sh
-# Installs, removes or shows the Superb HMI patches (PinchFollow, ReselectDriveMode),
+# Installs, removes or shows the Superb HMI patches (PinchFollow, ReselectDriveMode, LongStandby),
 # and shows how full the DAB storage is. Started by the GEM screen "MIB_patches" (on MMX), or from a shell:
 #   sh /net/mmx/fs/sda0/mibpatch/mibpatch.sh install|remove|status|dab
 
 HERE=$(dirname "$0")
 CARD=$(dirname "$HERE")
-NAMES="PinchFollow ReselectDriveMode"
+NAMES="PinchFollow ReselectDriveMode LongStandby"
 # Replaced by ReselectDriveMode. It patches the same class, so install and remove delete it from the unit.
 OBSOLETE="ReselectIndividual"
 LSD_JXE_SIZE=55840933   # /ifs/lsd.jxe of MU 1440 (variants 50 and 70), the classes the patches were built for

@@ -4164,7 +4164,7 @@ screen MIB_patches =>M.I.B.<=
 
 keyValue
     value   String sys 0x00000000 0
-	label	"Superb HMI patches for MU 1440: PinchFollow, ReselectDriveMode"
+	label	"Superb HMI patches for MU 1440: PinchFollow, ReselectDriveMode, LongStandby"
 	poll    0
 
 keyValue
